@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Para el amor de mi vida — Te amo princesa</title>
+<style>
+  :root{
+    --bg1:#fff0f3; --bg2:#fddee3; --accent:#e75e89; --text:#4a2030;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+    font-family: 'Georgia', serif; overflow:hidden;
+  }
+  .card{
+    position:relative; width:94%; max-width:920px; border-radius:20px;
+    padding:26px; background:rgba(255,255,255,0.85);
+    box-shadow:0 18px 50px rgba(255,105,180,0.18);
+    text-align:center; color:var(--text);
+  }
+  .top{
+    display:flex; gap:18px; align-items:center; justify-content:center; flex-direction:column;
+  }
+  .photo{
+    width:140px; height:140px; border-radius:50%; background-image:url('foto.jpg');
+    background-size:cover; background-position:center; box-shadow:0 8px 30px rgba(255,105,180,0.25);
+    animation:beat 3s infinite ease-in-out;
+  }
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  h1{margin:12px 0 0; font-size:1.5rem; color:#b0204b}
+  p.card-sub{margin:6px 0 12px;color:#93405d}
+  .letter{margin-top:12px; text-align:left; padding:14px; border-radius:12px; background:rgba(255,255,255,0.6); box-shadow:inset 0 1px 0 rgba(255,255,255,0.4)}
+  .letter p{margin:6px 0; line-height:1.6; color:#6b2f47}
+  .controls{margin-top:18px}
+  .btn{background:linear-gradient(90deg,var(--accent),#ff9ac0); color:white; padding:10px 20px; border:none; border-radius:12px; cursor:pointer; font-size:1rem}
+  .lyrics-block{margin-top:22px; min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px}
+  #eng{font-family: 'Courier New', monospace; font-size:1.45rem; color:#2b0720; text-shadow:0 0 8px rgba(255,150,190,0.25)}
+  #esp{font-family: 'Poppins', sans-serif; font-size:1.05rem; color:#6b2f47; opacity:0.95; font-style:italic}
+  #final{margin-top:16px; font-size:1.6rem; color:#b0204b; opacity:0; transition:opacity 2s ease; text-shadow:0 0 18px rgba(255,120,170,0.25)}
+  /* hearts */
+  .heart{position:fixed; top:-10px; transform:rotate(45deg); pointer-events:none}
+  .heart:before, .heart:after{content:''; position:absolute; width:100%; height:100%; background:linear-gradient(135deg,#ff9ac0,#ff6b9a); border-radius:50%}
+  @keyframes fall{0%{transform:translateY(-20vh) rotate(0) scale(1)}100%{transform:translateY(110vh) rotate(360deg) scale(0.8); opacity:0}}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <div class="photo" aria-hidden="true"></div>
+      <h1>Para la mujer de mi vidaa</h1>
+      <p class="card-sub">Una carta porque eres todo para mi en la vida.</p>
+    </div>
+
+    <div class="letter">
+      <p>Mi amor...</p>
+      <p>Desde que llegaste a mi vida no dudo en que me hiciste ver la vida diferente.  
+      es mas ya no me veo sin ti en el futuro y no es malo, al contrario me motiva para luchar por un futuro juntos, vivir esos sueños que tenemos, formar esa familia tu y yo.
+      y bueno lo que quiero es que recuerdes que amo con tdo mi corazon que apezar de todo lo bueno o lo malo sigo viendote con los mismo ojos de amor que siempre te he mirado, con el corazon en la mano.
+      y ahorita que estas llendo a kunfu o como se escriba, porque si lo estoy haciendo mientras vas, quiero decir que te amo como nunca te amo a ti, tus ojos, tu risa, tu amor a mi, tu forma de ser, tu manera de abrazarme, tus besos..
+      todo de ti, me encanta, pero llevalo bien en el corazon, asi no te bañes aamor eres todoooo para mi en l vida, mi bb, mi princesa, mi mujer, mi mundo, y el amor de mi vida. concluyendo esto te extraño amor encerio yo estoy echo para vivir contigo.
+      que mas quisiera darte un beso como nunca pero te dedico esta cancion por mientras, te aamooooooooooooooooooooooooooooooooooo.</p>
+      <p>Con todo mi amor,</p>
+      <p><strong>Te amo</strong></p>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn">💗 Escucha amor 💗</button>
+    </div>
+
+    <div class="lyrics-block" aria-live="polite">
+      <div id="eng">Presiona el botón para iniciar cachetes</div>
+      <div id="esp" style="opacity:0.9">Te amo mi amor</div>
+      <div id="final">Eres el amor de mi vida y siempre lo serás ❤️</div>
+    </div>
+  </div>
+
+  <audio id="audio" src="I Wanna Be Yours.mp3"></audio>
+
+<script>
+/* ====== Datos: inglés + traducción poética/romántica ====== */
+const lyricsData = [
+  {time:18.12, text:"I wanna be your vacuum cleaner", trans:"Quiero ser tu aspiradora"},
+  {time:21.97, text:"Breathing in your dust", trans:"Respirando tu polvo"},
+  {time:25.09, text:"I wanna be your Ford Cortina", trans:"Quiero ser tu Ford Cortina"},
+  {time:28.84, text:"I will never rust", trans:"Nunca me oxidaré"},
+  {time:32.46, text:"If you like your coffee hot", trans:"Si te gusta el café bien caliente"},
+  {time:36.13, text:"Let me be your coffee pot", trans:"déjame ser tu cafetera y despertarte cada mañana"},
+  {time:39.66, text:"You call the shots, babe", trans:"Tú eres la que manda, nena"},
+  {time:42.29, text:"I just wanna be yours", trans:"yo solo quiero ser tuyo por siempre"},
+  {time:46.27, text:"Secrets I have held in my heart", trans:"Secretos guardados en mi corazon"},
+  {time:50.00, text:"Are harder to hide than I thought", trans:"que cuestan más ocultar de lo que imaginé"},
+  {time:53.53, text:"Maybe I just wanna be yours", trans:"tal vez lo único que quiero es ser tuyo"},
+  {time:56.74, text:"I wanna be yours", trans:"quiero ser tuyo"},
+  {time:58.63, text:"I wanna be yours", trans:"quiero ser tuyo"},
+  {time:62.29, text:"Wanna be yours", trans:"quiero ser tuyo"},
+  {time:65.83, text:"Wanna be yours", trans:"quiero ser tuyo"},
+  {time:69.48, text:"Wanna be yours", trans:"quiero ser tuyo"},
+  {time:75.11, text:"Let me be your 'leccy meter", trans:"Déjame ser tu contador de energía"},
+  {time:78.64, text:"And I'll never run out", trans:"y nunca me quedaré sin fuerza por ti"},
+  {time:81.54, text:"Let me be the portable heater", trans:"Déjame ser ese calorcito que siempre llevas contigo"},
+  {time:85.73, text:"That you'll get cold without", trans:"sin el cual te faltará calor"},
+  {time:89.14, text:"I wanna be your setting lotion", trans:"Quiero ser la caricia que fija tu belleza"},
+  {time:92.92, text:"Hold your hair in deep devotion", trans:"Sostener tu cabello con devoción profunda"},
+  {time:96.25, text:"At least as deep as the Pacific Ocean", trans:"al menos tan profundo como el océano Pacífico"},
+  {time:99.33, text:"I wanna be yours", trans:"quiero ser tuyo"},
+  {time:146.17, text:"I wanna be your vacuum cleaner", trans:"Quiero ser lo que cuida hasta tus migas"},
+  {time:149.94, text:"Breathing in your dust", trans:"respirando la huella que dejas"},
+  {time:153.29, text:"I wanna be your Ford Cortina", trans:"seré tu viejo amigo en el camino"},
+  {time:156.88, text:"I will never rust", trans:"y jamás me corroerá el tiempo"},
+  {time:159.62, text:"I just wanna be yours", trans:"solo deseo ser tuyo"},
+  {time:163.26, text:"I just wanna be yours", trans:"solo deseo ser tuyo"},
+  {time:166.68, text:"I just wanna be yours", trans:"solo deseo ser tuyo"}
+];
+
+/* ====== Elementos ====== */
+const audio = document.getElementById('audio');
+const btn = document.getElementById('startBtn');
+const engEl = document.getElementById('eng');
+const espEl = document.getElementById('esp');
+const finalEl = document.getElementById('final');
+
+let idx = 0;
+let typingTimer = null;
+let clearingTimer = null;
+
+/* Tip: typing speed and pauses */
+const TYPE_SPEED = 28;      // ms per char (reduce = faster)
+const AFTER_LINE_PAUSE = 650; // ms to wait after full line typed before clearing
+
+/* escribe texto en un elemento, con callback */
+function typeText(el, text, speed=TYPE_SPEED){
+  el.textContent = '';
+  return new Promise(resolve=>{
+    let i = 0;
+    typingTimer = setInterval(()=>{
+      el.textContent = text.slice(0, i++);
+      if(i > text.length){
+        clearInterval(typingTimer);
+        typingTimer = null;
+        resolve();
+      }
+    }, speed);
+  });
+}
+
+/* borra un elemento (borrado rápido) */
+function clearText(el){
+  el.textContent = '';
+}
+
+/* Reproducción sincronizada: se lanza loop que comprueba tiempo */
+function startLyrics(){
+  idx = 0;
+  requestAnimationFrame(lyricsLoop);
+}
+
+/* loop principal: cuando audio alcanza tiempo -> escribe inglés y traducción */
+function lyricsLoop(){
+  if(idx >= lyricsData.length) return; // nada más
+  const now = audio.currentTime;
+  const item = lyricsData[idx];
+  if(now + 0.05 >= item.time){ // ligero margen
+    // escribir en inglés, luego en español, luego limpiar y avanzar
+    typeText(engEl, item.text).then(()=>{
+      // pequeña pausa, luego escribir traducción
+      setTimeout(()=>{
+        typeText(espEl, item.trans).then(()=>{
+          // espera un momento y borra ambos para el siguiente
+          clearingTimer = setTimeout(()=>{
+            clearText(engEl);
+            clearText(espEl);
+          }, AFTER_LINE_PAUSE);
+        });
+      }, 180);
+    });
+    idx++;
+  }
+  // seguir comprobando mientras la canción avanza
+  if(idx < lyricsData.length) requestAnimationFrame(lyricsLoop);
+}
+
+/* corazones cayendo */
+function spawnHeart(){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  const size = 18 + Math.random()*28;
+  h.style.width = size+'px';
+  h.style.height = size+'px';
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = size+'px';
+  h.style.opacity = 0.75 + Math.random()*0.25;
+  h.style.animationDuration = (4 + Math.random()*4) + 's';
+  h.style.display = 'block';
+  h.style.zIndex = 1;
+  h.style.transform = 'rotate(45deg)';
+  h.style.background = 'linear-gradient(135deg,#ff9ac0,#ff6b9a)';
+  h.style.borderRadius = '6px';
+  // pseudo-heart using :before/:after not trivial here, use emoji inside for compatibility
+  h.textContent = '💖';
+  h.style.textAlign = 'center';
+  h.style.lineHeight = size+'px';
+  h.style.position = 'fixed';
+  h.style.top = '-10vh';
+  h.style.pointerEvents = 'none';
+  h.style.animationName = 'fall';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(), 9000);
+}
+
+/* iniciar reproducción */
+btn.addEventListener('click', ()=>{
+  btn.style.display = 'none';
+  engEl.textContent = '';
+  espEl.textContent = '';
+  audio.play().then(()=>{
+    startLyrics();
+  }).catch(()=>{ /* si falla, nada */ });
+});
+
+/* mostrar mensaje final al terminar */
+audio.addEventListener('ended', ()=>{
+  engEl.style.opacity = 0;
+  espEl.style.opacity = 0;
+  // mostrar final con brillo
+  finalEl.style.opacity = 1;
+});
+
+/* spawn corazones cada tanto */
+setInterval(spawnHeart, 700);
+
+/* Seguridad: si el usuario pone tiempo atrás o salta, reiniciamos idx para mantener sync */
+audio.addEventListener('seeked', ()=>{
+  // buscar índice adecuado según tiempo actual
+  const t = audio.currentTime;
+  let i = 0;
+  while(i < lyricsData.length && lyricsData[i].time <= t + 0.01) i++;
+  idx = i;
+  clearText(engEl); clearText(espEl);
+});
+</script>
+</body>
+</html>
